@@ -164,13 +164,17 @@
     color: var(--color-citron);
   }
 
-  /* terminal box-drawing flow */
+  /* terminal box-drawing flow — ligatures off so box-drawing chars
+     stay 1 column wide (JetBrains Mono's calt mangles `->`, `..`, `▶`, etc.) */
   .ascii-flow {
     font-family: var(--font-mono);
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--color-bone-mute);
     white-space: pre;
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0, "dlig" 0, "ss01" 0, "ss02" 0;
+    letter-spacing: 0;
   }
 
   .ascii-flow .accent {
