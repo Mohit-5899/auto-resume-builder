@@ -6,7 +6,7 @@
     "email": "mohitmandawat16@gmail.com",
     "phone": "+91-8005775075",
     "url": "https://github.com/Mohit-5899",
-    "summary": "AI Engineer with experience building and deploying Generative AI systems across text, image, video, and voice. Strong in LLM-based agents, RAG architectures, and multimodal pipelines, with hands-on work in OpenAI GPT models, Claude, Gemini, LLaMA-3, LangChain, FAISS, fine-tuning, LoRA training, and production automation.",
+    "summary": "AI Engineer specializing in LLM agents, RAG architectures, and multimodal GenAI pipelines. Building career-autopilot, a local-first agentic resume system with anti-hallucination bullet generation and JD-tailored LaTeX PDF output.",
     "location": {
       "city": "Remote",
       "countryCode": "IN"
@@ -36,9 +36,9 @@
       "location": "Remote",
       "startDate": "2025-06",
       "highlights": [
-        "Built LLM-driven multi-agent systems using OpenAI GPT-4, Claude, and LangChain-based orchestration for community interaction workflows.",
-        "Developed real-time analytics dashboards integrating Twitter, Telegram, and Discord data for engagement tracking.",
-        "Improved agent response quality using planning, memory (Mem0), and tool-calling mechanisms with FAISS and Qdrant for retrieval."
+        "Built LLM-driven multi-agent systems using GPT-4, Claude, and LangChain for community interaction workflows.",
+        "Integrated FAISS and Qdrant vector stores with Mem0 memory layer to improve agent retrieval quality.",
+        "Implemented tool-calling and planning mechanisms improving agent response coherence across multi-turn sessions."
       ],
       "x_autopilot": {
         "privacy": "public",
@@ -58,17 +58,17 @@
             "evidence_ids": [],
             "source": "manual",
             "tags": [
-              "analytics",
-              "social-media"
+              "rag",
+              "memory",
+              "vector-search"
             ]
           },
           {
             "evidence_ids": [],
             "source": "manual",
             "tags": [
-              "rag",
-              "memory",
-              "vector-search"
+              "agents",
+              "tool-calling"
             ]
           }
         ]
@@ -81,33 +81,15 @@
       "startDate": "2024-10",
       "endDate": "2025-06",
       "highlights": [
-        "Created 50+ Generative AI workflows using Stable Diffusion and ComfyUI, increasing client revenue by 20%.",
-        "Fine-tuned diffusion models and trained LoRA adapters using kohya_ss for customized image generation.",
-        "Built RAG-powered retail Q&A agent (ContextShop) using LangChain, Qdrant, and hybrid SPLADE search, improving query accuracy by 35%.",
-        "Developed multimodal pipelines involving image, video, TTS, and ASR models; built LLM-powered outreach systems improving lead conversion by 30%."
+        "Built RAG-powered retail Q&A agent using LangChain, Qdrant, and hybrid SPLADE search, improving accuracy by 35%.",
+        "Developed multimodal pipelines combining TTS, ASR, and LLM-powered outreach, improving lead conversion by 30%.",
+        "Created 50+ Stable Diffusion and ComfyUI workflows, increasing client revenue by 20%."
       ],
       "x_autopilot": {
         "privacy": "public",
         "source": "manual",
         "evidence_ids": [],
         "highlights_meta": [
-          {
-            "evidence_ids": [],
-            "source": "manual",
-            "tags": [
-              "diffusion",
-              "comfyui"
-            ],
-            "metric": "+20% revenue"
-          },
-          {
-            "evidence_ids": [],
-            "source": "manual",
-            "tags": [
-              "fine-tuning",
-              "lora"
-            ]
-          },
           {
             "evidence_ids": [],
             "source": "manual",
@@ -127,6 +109,15 @@
               "asr"
             ],
             "metric": "+30% conversion"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "diffusion",
+              "comfyui"
+            ],
+            "metric": "+20% revenue"
           }
         ]
       }
@@ -138,8 +129,8 @@
       "startDate": "2022",
       "endDate": "2024",
       "highlights": [
-        "Led data quality initiatives and cross-team analytics workflows, improving operational efficiency by 20%.",
-        "Built automated data pipelines using Python and SQL for large-scale consumer research datasets."
+        "Built automated Python and SQL data pipelines for large-scale consumer research datasets, improving efficiency by 20%.",
+        "Designed cross-team analytics workflows reducing manual reporting overhead across data quality initiatives."
       ],
       "x_autopilot": {
         "privacy": "resume-only",
@@ -150,7 +141,9 @@
             "evidence_ids": [],
             "source": "manual",
             "tags": [
-              "data-quality"
+              "python",
+              "sql",
+              "etl"
             ],
             "metric": "+20% efficiency"
           },
@@ -158,9 +151,7 @@
             "evidence_ids": [],
             "source": "manual",
             "tags": [
-              "python",
-              "sql",
-              "etl"
+              "data-quality"
             ]
           }
         ]
@@ -195,31 +186,25 @@
     {
       "name": "Generative AI",
       "keywords": [
-        "LLMs",
+        "Stable Diffusion",
+        "ComfyUI",
+        "LoRA",
         "Diffusion Models",
-        "Image & Video Generation",
         "TTS",
         "ASR",
         "Multimodal AI"
       ]
     },
     {
-      "name": "Architectures",
+      "name": "Agents & Tooling",
       "keywords": [
-        "Transformer",
-        "Variational Autoencoders (VAE)"
-      ]
-    },
-    {
-      "name": "Frameworks & Tools",
-      "keywords": [
-        "Stable Diffusion",
-        "ComfyUI",
-        "kohya_ss",
+        "LiteLLM",
+        "OpenRouter",
+        "Mem0",
         "Hugging Face",
         "FastAPI",
-        "n8n",
-        "Mem0"
+        "SmolAgents",
+        "n8n"
       ]
     },
     {
@@ -229,17 +214,30 @@
         "PostgreSQL",
         "SQL",
         "AWS EC2",
-        "Git"
+        "Git",
+        "Vercel",
+        "launchd"
+      ]
+    },
+    {
+      "name": "Data & Search",
+      "keywords": [
+        "SPLADE",
+        "Hybrid Search",
+        "Pydantic",
+        "Jinja2",
+        "LaTeX",
+        "JSON Resume"
       ]
     }
   ],
   "projects": [
     {
       "name": "career-autopilot (LLM Resume Agent)",
-      "description": "Local-first career autopilot that watches local + GitHub coding activity, drafts weekly resume bullets via LLM, confirms via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.",
+      "description": "Local-first agentic system that scans GitHub activity, drafts anti-hallucination-verified resume bullets, confirms via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.",
       "highlights": [
-        "Built a CLI refresh command integrating Telegram and PDF generation for auto-resume-builder.",
-        "Developed an LLM-powered bullet generator using LiteLLM and OpenRouter with two-pass verification."
+        "Built CLI refresh pipeline integrating LiteLLM, OpenRouter, Telegram, and LaTeX PDF generation end-to-end.",
+        "Shipped launchd scheduler and JD-tailoring module producing ATS keyword reports in ~40 seconds using Claude."
       ],
       "keywords": [
         "Python",
@@ -248,31 +246,19 @@
         "LiteLLM",
         "OpenRouter",
         "Claude",
-        "DeepSeek",
         "Telegram",
         "launchd",
         "JSON Resume",
-        "RAG",
-        "CLI",
-        "PDF"
+        "LaTeX"
       ],
       "url": "https://github.com/Mohit-5899/auto-resume-builder",
       "roles": [],
       "x_autopilot": {
         "privacy": "public",
         "source": "manual",
+        "last_verified_at": "2026-05-06T16:42:02.748686Z",
         "evidence_ids": [],
         "highlights_meta": [
-          {
-            "evidence_ids": [],
-            "source": "manual",
-            "tags": [
-              "llm",
-              "agents",
-              "automation"
-            ],
-            "metric": "74% ATS match"
-          },
           {
             "evidence_ids": [
               {
@@ -309,14 +295,15 @@
               "OpenRouter"
             ]
           }
-        ],
-        "last_verified_at": "2026-05-06T16:42:02.748686Z"
+        ]
       }
     },
     {
       "name": "ContextShop (Agentic RAG)",
-      "description": "Built a retail Q&A agent using RAG architecture with LangChain, Qdrant (hybrid SPLADE search), and context engineering strategies for accurate product recommendations.",
-      "highlights": [],
+      "description": "Retail Q&A agent using hybrid SPLADE search over Qdrant with LangChain orchestration for accurate product recommendations.",
+      "highlights": [
+        "Built hybrid RAG pipeline using LangChain and Qdrant SPLADE search, improving query accuracy by 35%."
+      ],
       "keywords": [
         "LangChain",
         "Qdrant",

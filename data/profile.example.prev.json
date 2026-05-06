@@ -1,0 +1,366 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
+  "basics": {
+    "name": "Mohit Mandawat",
+    "label": "AI Engineer — GenAI Systems (Text / Image / Video / Voice)",
+    "email": "mohitmandawat16@gmail.com",
+    "phone": "+91-8005775075",
+    "url": "https://github.com/Mohit-5899",
+    "summary": "AI Engineer with experience building and deploying Generative AI systems across text, image, video, and voice. Strong in LLM-based agents, RAG architectures, and multimodal pipelines, with hands-on work in OpenAI GPT models, Claude, Gemini, LLaMA-3, LangChain, FAISS, fine-tuning, LoRA training, and production automation.",
+    "location": {
+      "city": "Remote",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "mohit-mandawat",
+        "url": "https://www.linkedin.com/in/mohit-mandawat/"
+      },
+      {
+        "network": "GitHub",
+        "username": "Mohit-5899",
+        "url": "https://github.com/Mohit-5899"
+      },
+      {
+        "network": "HuggingFace",
+        "username": "Mohit5899",
+        "url": "https://huggingface.co/Mohit5899"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Grovio AI",
+      "position": "AI Engineer",
+      "location": "Remote",
+      "startDate": "2025-06",
+      "highlights": [
+        "Built LLM-driven multi-agent systems using OpenAI GPT-4, Claude, and LangChain-based orchestration for community interaction workflows.",
+        "Developed real-time analytics dashboards integrating Twitter, Telegram, and Discord data for engagement tracking.",
+        "Improved agent response quality using planning, memory (Mem0), and tool-calling mechanisms with FAISS and Qdrant for retrieval."
+      ],
+      "x_autopilot": {
+        "privacy": "public",
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": [
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "llm",
+              "agents",
+              "langchain"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "analytics",
+              "social-media"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "rag",
+              "memory",
+              "vector-search"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Quanta AI Labs",
+      "position": "Founding Member & AI Developer",
+      "location": "Remote",
+      "startDate": "2024-10",
+      "endDate": "2025-06",
+      "highlights": [
+        "Created 50+ Generative AI workflows using Stable Diffusion and ComfyUI, increasing client revenue by 20%.",
+        "Fine-tuned diffusion models and trained LoRA adapters using kohya_ss for customized image generation.",
+        "Built RAG-powered retail Q&A agent (ContextShop) using LangChain, Qdrant, and hybrid SPLADE search, improving query accuracy by 35%.",
+        "Developed multimodal pipelines involving image, video, TTS, and ASR models; built LLM-powered outreach systems improving lead conversion by 30%."
+      ],
+      "x_autopilot": {
+        "privacy": "public",
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": [
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "diffusion",
+              "comfyui"
+            ],
+            "metric": "+20% revenue"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "fine-tuning",
+              "lora"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "rag",
+              "splade",
+              "retail"
+            ],
+            "metric": "+35% accuracy"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "multimodal",
+              "tts",
+              "asr"
+            ],
+            "metric": "+30% conversion"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kantar India",
+      "position": "Senior Analyst",
+      "location": "India",
+      "startDate": "2022",
+      "endDate": "2024",
+      "highlights": [
+        "Led data quality initiatives and cross-team analytics workflows, improving operational efficiency by 20%.",
+        "Built automated data pipelines using Python and SQL for large-scale consumer research datasets."
+      ],
+      "x_autopilot": {
+        "privacy": "resume-only",
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": [
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "data-quality"
+            ],
+            "metric": "+20% efficiency"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "python",
+              "sql",
+              "etl"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "education": [
+    {
+      "institution": "National Institute of Technology, Jamshedpur",
+      "area": "Civil Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2017",
+      "endDate": "2021",
+      "score": "7.53/10",
+      "courses": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "LLM Ecosystem",
+      "keywords": [
+        "OpenAI GPT-4",
+        "Claude",
+        "Gemini-2",
+        "LLaMA-3",
+        "LangChain",
+        "RAG",
+        "FAISS",
+        "Qdrant"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "keywords": [
+        "LLMs",
+        "Diffusion Models",
+        "Image & Video Generation",
+        "TTS",
+        "ASR",
+        "Multimodal AI"
+      ]
+    },
+    {
+      "name": "Architectures",
+      "keywords": [
+        "Transformer",
+        "Variational Autoencoders (VAE)"
+      ]
+    },
+    {
+      "name": "Frameworks & Tools",
+      "keywords": [
+        "Stable Diffusion",
+        "ComfyUI",
+        "kohya_ss",
+        "Hugging Face",
+        "FastAPI",
+        "n8n",
+        "Mem0"
+      ]
+    },
+    {
+      "name": "Languages & Infra",
+      "keywords": [
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "AWS EC2",
+        "Git"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "career-autopilot (LLM Resume Agent)",
+      "description": "Local-first career autopilot that watches local + GitHub coding activity, drafts weekly resume bullets via LLM, confirms via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.",
+      "highlights": [
+        "Built a CLI refresh command integrating Telegram and PDF generation for auto-resume-builder.",
+        "Developed an LLM-powered bullet generator using LiteLLM and OpenRouter with two-pass verification."
+      ],
+      "keywords": [
+        "Python",
+        "Pydantic",
+        "Jinja2",
+        "LiteLLM",
+        "OpenRouter",
+        "Claude",
+        "DeepSeek",
+        "Telegram",
+        "launchd",
+        "JSON Resume",
+        "RAG",
+        "CLI",
+        "PDF"
+      ],
+      "url": "https://github.com/Mohit-5899/auto-resume-builder",
+      "roles": [],
+      "x_autopilot": {
+        "privacy": "public",
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": [
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "llm",
+              "agents",
+              "automation"
+            ],
+            "metric": "74% ATS match"
+          },
+          {
+            "evidence_ids": [
+              {
+                "id": "4a3bc38",
+                "kind": "commit",
+                "sha": "4a3bc38",
+                "captured_at": "2026-05-06T16:42:02.748602Z"
+              }
+            ],
+            "source": "llm_generated",
+            "confidence": 0.9,
+            "last_verified_at": "2026-05-06T16:42:02.748634Z",
+            "tags": [
+              "CLI",
+              "Telegram",
+              "PDF"
+            ]
+          },
+          {
+            "evidence_ids": [
+              {
+                "id": "b6435ba",
+                "kind": "commit",
+                "sha": "b6435ba",
+                "captured_at": "2026-05-06T16:42:02.748668Z"
+              }
+            ],
+            "source": "llm_generated",
+            "confidence": 0.9,
+            "last_verified_at": "2026-05-06T16:42:02.748671Z",
+            "tags": [
+              "LLM",
+              "LiteLLM",
+              "OpenRouter"
+            ]
+          }
+        ],
+        "last_verified_at": "2026-05-06T16:42:02.748686Z"
+      }
+    },
+    {
+      "name": "ContextShop (Agentic RAG)",
+      "description": "Built a retail Q&A agent using RAG architecture with LangChain, Qdrant (hybrid SPLADE search), and context engineering strategies for accurate product recommendations.",
+      "highlights": [],
+      "keywords": [
+        "LangChain",
+        "Qdrant",
+        "SPLADE",
+        "RAG",
+        "Retail"
+      ],
+      "roles": [],
+      "x_autopilot": {
+        "privacy": "public",
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": []
+      }
+    }
+  ],
+  "awards": [
+    {
+      "title": "Captain, NIT Jamshedpur Basketball Team — Winners, Independence Cup 2019",
+      "date": "2019",
+      "awarder": "XLRI"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "AI Agents Certification (SmolAgents Framework)",
+      "issuer": "Hugging Face"
+    },
+    {
+      "name": "100x Engineer — Generative AI Cohort",
+      "issuer": "100x Engineer"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "lastModified": "2026-05-06T00:00:00Z",
+    "x_autopilot": {
+      "profile_id": "mohit-mandawat",
+      "schema_version": "0.1",
+      "github_user": "Mohit-5899",
+      "git_author_emails": [
+        "mohitmandawat16@gmail.com",
+        "aiguru20052024@gmail.com"
+      ]
+    }
+  }
+}

@@ -124,12 +124,15 @@ class TestProfileWriter:
         assert any("SPLADE" in h for h in cs.highlights)
 
     def test_creates_new_project(self, profile_copy: Path) -> None:
+        # Use a project name that does NOT match any existing entry in the
+        # fixture (career-autopilot, ContextShop) — exercises the create-new
+        # path of the writer rather than the fuzzy-match-merge path.
         bullet = CandidateBullet(
-            text="Built career-autopilot scanner pipeline with Python and gh CLI.",
-            project_canonical_url="github.com/mohit-5899/auto-resume-builder",
-            project_name="Mohit-5899/auto-resume-builder",
+            text="Built a brand-new pipeline using Python, FastAPI, and Postgres.",
+            project_canonical_url="github.com/mohit-5899/totally-new-repo",
+            project_name="Mohit-5899/totally-new-repo",
             verb="Built",
-            tech=["Python"],
+            tech=["Python", "FastAPI", "Postgres"],
             evidence_ids=["abc1234"],
             confidence=0.9,
         )
@@ -137,13 +140,40 @@ class TestProfileWriter:
         new_profile, touched = append_bullets_to_profile(
             profile_copy, [bullet], git_commit=False
         )
-        assert "auto-resume-builder" in touched
+        assert "totally-new-repo" in touched
         new_proj = next(
-            p for p in new_profile.projects if p.name == "auto-resume-builder"
+            p for p in new_profile.projects if p.name == "totally-new-repo"
         )
         assert "Python" in new_proj.keywords
         assert new_proj.x_autopilot.source == Provenance.LLM_GENERATED
         assert len(new_proj.x_autopilot.highlights_meta) == 1
+
+    def test_fuzzy_matches_existing_by_url(self, profile_copy: Path) -> None:
+        # Bullet with project name 'auto-resume-builder' should merge into the
+        # existing 'career-autopilot (LLM Resume Agent)' project because that
+        # entry has url=github.com/Mohit-5899/auto-resume-builder.
+        bullet = CandidateBullet(
+            text="Refactored the renderer to support custom Jinja2 delimiters.",
+            project_canonical_url="github.com/mohit-5899/auto-resume-builder",
+            project_name="Mohit-5899/auto-resume-builder",
+            verb="Refactored",
+            tech=["Jinja2"],
+            evidence_ids=["abc1234"],
+            confidence=0.85,
+        )
+
+        before = load_profile(profile_copy)
+        before_count = len(before.projects)
+
+        new_profile, _ = append_bullets_to_profile(
+            profile_copy, [bullet], git_commit=False
+        )
+        assert len(new_profile.projects) == before_count  # no duplicate
+        canon = next(
+            p for p in new_profile.projects
+            if p.name == "career-autopilot (LLM Resume Agent)"
+        )
+        assert any("Jinja2" in h for h in canon.highlights)
 
     def test_preserves_other_data(self, profile_copy: Path) -> None:
         before = load_profile(profile_copy)

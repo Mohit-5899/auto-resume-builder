@@ -555,6 +555,80 @@ def refresh(
 
 
 @app.command()
+def rewrite(
+    profile_path: Path = typer.Option(
+        Path("data/profile.example.json"),
+        "--profile",
+        "-p",
+        help="Path to the master profile.json that will be rewritten in place.",
+        exists=True,
+    ),
+    apply: bool = typer.Option(
+        False,
+        "--apply",
+        help="Skip the diff confirmation prompt and apply the rewrite immediately.",
+    ),
+    no_open: bool = typer.Option(False, "--no-open", help="Don't open the PDF after rewriting."),
+    max_iter: int = typer.Option(
+        3,
+        "--max-iter",
+        help="How many times to ask the LLM to retry if the page is too long.",
+    ),
+) -> None:
+    """Holistic LLM rewrite: profile + skills + work bullets + projects, capped at one page."""
+    import subprocess
+
+    from dotenv import load_dotenv
+
+    from career_autopilot.data import load_profile
+    from career_autopilot.rewrite import (
+        apply_rewrite,
+        gather_activity_corpus,
+        rewrite_profile,
+        summarize_change,
+        summarize_corpus,
+    )
+
+    load_dotenv()
+
+    console.print("[bold]→ aggregating activity corpus…[/]")
+    corpus = gather_activity_corpus()
+    console.print(f"  [dim]{summarize_corpus(corpus)}[/]")
+
+    before = load_profile(profile_path)
+
+    console.print("[bold]→ asking the LLM to rewrite (this can take ~30-60s)…[/]")
+    result = rewrite_profile(profile_path, max_iterations=max_iter)
+    console.print(
+        f"  [green]✓ rewritten[/] in {result.iterations} iteration(s)   "
+        f"[bold]{result.page_count}[/] page · {result.word_count} words"
+    )
+
+    diff = summarize_change(before, result.rewritten)
+    console.print("\n[bold cyan]Change summary:[/]")
+    console.print(diff)
+
+    if not apply:
+        confirm = typer.confirm("\nApply this rewrite to your master profile?", default=False)
+        if not confirm:
+            console.print("[yellow]Aborted.[/] Profile not modified.")
+            raise typer.Exit(0)
+
+    pdf_path = apply_rewrite(profile_path, result.rewritten, result.pdf_bytes)
+    console.print(
+        f"\n[green]✓ master profile rewritten[/]\n"
+        f"  backup:   {profile_path.with_suffix('.prev.json')}\n"
+        f"  PDF:      {pdf_path}"
+    )
+
+    if not no_open:
+        try:
+            subprocess.Popen(["open", str(pdf_path)])
+        except FileNotFoundError:
+            pass
+
+
+@app.command()
 def tailor(
     jd_path: Path = typer.Argument(
         ...,
