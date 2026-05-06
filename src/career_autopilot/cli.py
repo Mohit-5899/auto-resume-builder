@@ -422,6 +422,139 @@ def run_now_cmd() -> None:
 
 
 @app.command()
+def refresh(
+    week: str | None = typer.Option(
+        None, "--week", "-w", help="ISO date inside target week. Default: previous full week."
+    ),
+    profile_path: Path = typer.Option(
+        Path("data/profile.example.json"),
+        "--profile",
+        "-p",
+        help="Source profile.json — confirmed bullets are appended here.",
+    ),
+    skip_telegram: bool = typer.Option(
+        False,
+        "--skip-telegram",
+        help="Skip the Telegram approval step (just refresh the PDF from current profile.json).",
+    ),
+    no_open: bool = typer.Option(
+        False, "--no-open", help="Don't open the PDF after building."
+    ),
+    timeout_seconds: int = typer.Option(
+        1800, "--timeout", help="Seconds to wait for Telegram response."
+    ),
+) -> None:
+    """End-to-end one-shot: scan → LLM bullets → Telegram → build PDF → open it."""
+    import subprocess
+    from datetime import date
+
+    from dotenv import load_dotenv
+
+    from career_autopilot.data import load_profile, to_jsonresume
+    from career_autopilot.llm import (
+        generate_proposals,
+        save_proposals,
+        verify_proposals,
+    )
+    from career_autopilot.render import compile_tex, render_resume
+    from career_autopilot.scan import (
+        default_week,
+        save_snapshot,
+        scan_week,
+        week_bounds,
+    )
+
+    load_dotenv()
+
+    if not skip_telegram:
+        # 1. Scan
+        if week:
+            ws, we = week_bounds(date.fromisoformat(week))
+        else:
+            ws, we = default_week()
+
+        console.print(f"[bold]→ scanning[/] {ws} → {we}…")
+        activity = scan_week(
+            week_start=ws,
+            week_end=we,
+            coding_root=Path.home() / "Coding",
+            github_user="Mohit-5899",
+        )
+        snap_path = save_snapshot(activity, overwrite=True)
+        console.print(
+            f"  [dim]{activity.totals.get('projects', 0)} projects · "
+            f"{activity.totals.get('commits', 0)} commits · "
+            f"{activity.totals.get('excluded', 0)} excluded[/]"
+        )
+
+        if activity.projects:
+            # 2. LLM drafts + verify
+            console.print(f"[bold]→ drafting bullets…[/]")
+            proposals = generate_proposals(activity, snapshot_path=snap_path)
+            if proposals.bullets:
+                console.print(
+                    f"  [dim]verifying {len(proposals.bullets)} bullets…[/]"
+                )
+                proj_lookup = {p.canonical_url: p for p in activity.projects}
+                verified = verify_proposals(proposals.bullets, proj_lookup)
+                proposals = proposals.model_copy(update={"bullets": verified})
+            save_proposals(proposals)
+            console.print(
+                f"  [dim]{len(proposals.bullets)} candidate bullets[/]"
+            )
+
+            # 3. Telegram digest (blocks)
+            if proposals.bullets:
+                from career_autopilot.digest.telegram_bot import run_digest
+
+                console.print(f"[bold]→ telegram[/] (waiting up to {timeout_seconds // 60}m)…")
+                try:
+                    result = run_digest(
+                        proposals,
+                        profile_path,
+                        timeout_seconds=timeout_seconds,
+                    )
+                    if result.timed_out:
+                        console.print("  [yellow]⏱ no response, skipped[/]")
+                    elif result.skipped:
+                        console.print("  [dim]skipped[/]")
+                    else:
+                        console.print(
+                            f"  [green]✓ saved {result.saved} bullet(s)[/]"
+                        )
+                except RuntimeError as e:
+                    console.print(f"  [yellow]⚠ telegram skipped: {e}[/]")
+            else:
+                console.print("  [yellow]no bullets to confirm[/]")
+        else:
+            console.print(
+                "  [yellow]no projects with activity this week — skipping LLM[/]"
+            )
+
+    # 4. Build PDF (always)
+    console.print(f"[bold]→ rendering PDF…[/]")
+    profile = load_profile(profile_path)
+    stripped = to_jsonresume(profile)
+    tex = render_resume(stripped)
+    result = compile_tex(tex, use_cache=True)
+    out = Path("outputs/resume.pdf")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(result.pdf_bytes)
+    cached = " [cyan](cached)[/]" if result.cached else ""
+    console.print(
+        f"  [green]✓ PDF[/] → {out} ({len(result.pdf_bytes):,} bytes){cached}"
+    )
+
+    # 5. Open it
+    if not no_open:
+        try:
+            subprocess.Popen(["open", str(out)])
+            console.print(f"  [dim]opened in Preview[/]")
+        except FileNotFoundError:
+            pass
+
+
+@app.command()
 def tailor(
     jd_path: Path = typer.Argument(
         ...,
