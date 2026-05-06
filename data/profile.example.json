@@ -100,6 +100,19 @@
   ],
   "projects": [
     {
+      "name": "career-autopilot (LLM Resume Agent)",
+      "description": "Local-first career autopilot that watches local + GitHub coding activity, drafts weekly resume bullets via LLM, confirms via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.",
+      "keywords": ["Python", "Pydantic", "Jinja2", "LiteLLM", "OpenRouter", "Claude", "DeepSeek", "Telegram", "launchd", "JSON Resume", "RAG"],
+      "url": "https://github.com/Mohit-5899/auto-resume-builder",
+      "x_autopilot": {
+        "privacy": "public",
+        "source": "manual",
+        "highlights_meta": [
+          { "source": "manual", "tags": ["llm", "agents", "automation"], "metric": "74% ATS match" }
+        ]
+      }
+    },
+    {
       "name": "ContextShop (Agentic RAG)",
       "description": "Built a retail Q&A agent using RAG architecture with LangChain, Qdrant (hybrid SPLADE search), and context engineering strategies for accurate product recommendations.",
       "keywords": ["LangChain", "Qdrant", "SPLADE", "RAG", "Retail"],
