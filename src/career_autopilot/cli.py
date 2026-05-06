@@ -288,6 +288,197 @@ def generate_bullets(
 
 
 @app.command()
+def digest(
+    week: str | None = typer.Option(
+        None, "--week", "-w", help="ISO date inside target week."
+    ),
+    profile_path: Path = typer.Option(
+        Path("data/profile.example.json"),
+        "--profile",
+        "-p",
+        help="Path to profile.json — confirmed bullets are appended here.",
+    ),
+    timeout_seconds: int = typer.Option(
+        1800, "--timeout", help="Seconds to wait for user response."
+    ),
+    dry_run: bool = typer.Option(
+        False,
+        "--dry-run",
+        help="Show what would be sent to Telegram without actually sending.",
+    ),
+) -> None:
+    """Send the weekly checklist to Telegram, apply confirmations to profile.json."""
+    from datetime import date
+
+    from dotenv import load_dotenv
+
+    from career_autopilot.digest.compose import compose_checklist, header_message
+    from career_autopilot.llm import WeeklyProposals
+    from career_autopilot.scan import default_week, week_bounds
+
+    load_dotenv()
+
+    if week:
+        ws, _ = week_bounds(date.fromisoformat(week))
+    else:
+        ws, _ = default_week()
+
+    iso_week = f"{ws.isocalendar()[0]}-W{ws.isocalendar()[1]:02d}"
+    proposals_path = Path.home() / ".career-autopilot" / "proposals" / f"{iso_week}.json"
+
+    if not proposals_path.exists():
+        console.print(
+            f"[red]✗[/] No proposals at {proposals_path}. Run "
+            f"[cyan]career-autopilot generate-bullets --week {ws.isoformat()}[/] first."
+        )
+        raise typer.Exit(1)
+
+    import json
+
+    with proposals_path.open() as f:
+        proposals = WeeklyProposals.model_validate(json.load(f))
+
+    items = compose_checklist(proposals)
+
+    if dry_run:
+        console.print("[yellow]DRY RUN[/] — would send to Telegram:")
+        console.print()
+        console.print(header_message(proposals, items))
+        for it in items:
+            console.print(f"  [{it.index}] {it.label}")
+        return
+
+    if not items:
+        console.print(f"[yellow]No candidate bullets for {iso_week} — skipping send.[/]")
+        return
+
+    from career_autopilot.digest.telegram_bot import run_digest
+
+    console.print(f"[dim]Sending {len(items)} bullets to Telegram…[/]")
+    result = run_digest(
+        proposals,
+        profile_path,
+        timeout_seconds=timeout_seconds,
+    )
+    if result.timed_out:
+        console.print("[yellow]⏱ Timed out — no response.[/]")
+    elif result.skipped:
+        console.print("[dim]Week skipped by user.[/]")
+    else:
+        console.print(f"[green]✓ Saved {result.saved} bullet(s) to profile.[/]")
+
+
+@app.command(name="install-cron")
+def install_cron() -> None:
+    """Install the macOS LaunchAgent that fires the weekly digest every Sunday 9 AM."""
+    from career_autopilot.scheduler import install
+
+    path = install()
+    console.print(f"[green]✓ installed[/] → {path}")
+    console.print(
+        "  Test fire:  [cyan]career-autopilot run-now[/]\n"
+        "  Status:     [cyan]career-autopilot cron-status[/]\n"
+        "  Uninstall:  [cyan]career-autopilot uninstall-cron[/]"
+    )
+
+
+@app.command(name="uninstall-cron")
+def uninstall_cron() -> None:
+    """Remove the launchd agent."""
+    from career_autopilot.scheduler import uninstall
+
+    uninstall()
+    console.print("[green]✓ uninstalled[/]")
+
+
+@app.command(name="cron-status")
+def cron_status() -> None:
+    """Show whether the launchd agent is installed and loaded."""
+    from career_autopilot.scheduler import status
+
+    s = status()
+    plist = "[green]exists[/]" if s.plist_exists else "[red]missing[/]"
+    loaded = "[green]loaded[/]" if s.loaded else "[yellow]not loaded[/]"
+    console.print(f"  label:  [bold]{s.label}[/]")
+    console.print(f"  plist:  {plist} at {s.plist_path}")
+    console.print(f"  agent:  {loaded}")
+    if s.last_exit_code is not None:
+        color = "green" if s.last_exit_code == 0 else "red"
+        console.print(f"  last exit: [{color}]{s.last_exit_code}[/]")
+    if s.pid is not None:
+        console.print(f"  pid:    {s.pid}")
+
+
+@app.command(name="run-now")
+def run_now_cmd() -> None:
+    """Fire the launchd agent immediately (no Sunday wait)."""
+    from career_autopilot.scheduler import run_now
+
+    run_now()
+    console.print(
+        "[green]✓ kickstarted[/] — tail logs: "
+        "[dim]tail -f ~/.career-autopilot/logs/stderr.log[/]"
+    )
+
+
+@app.command()
+def tailor(
+    jd_path: Path = typer.Argument(
+        ...,
+        help="Path to a job description text file.",
+        exists=True,
+        readable=True,
+    ),
+    profile_path: Path = typer.Option(
+        Path("data/profile.example.json"),
+        "--profile",
+        "-p",
+        help="Source profile.json.",
+        exists=True,
+    ),
+    open_pdf: bool = typer.Option(
+        False, "--open", help="Open the resulting PDF after generating."
+    ),
+) -> None:
+    """Generate a JD-tailored resume PDF with an ATS keyword-match score."""
+    from dotenv import load_dotenv
+
+    from career_autopilot.tailor import run_tailor
+
+    load_dotenv()
+    console.print(f"[bold]Tailoring[/] resume against [cyan]{jd_path}[/]…")
+
+    report = run_tailor(jd_path, profile_path)
+
+    pct = report.score.percent
+    score_color = "green" if pct >= 70 else "yellow" if pct >= 50 else "red"
+    console.print(
+        f"\n[green]✓[/] tailored in [bold]{report.elapsed_seconds:.1f}s[/]\n"
+        f"  [bold]ATS score:  [{score_color}]{pct}%[/]"
+        f" ({len(report.score.matched)}/{len(report.score.jd_keywords)} keywords)[/]\n"
+        f"  PDF:        {report.pdf_path}\n"
+        f"  TeX:        {report.tex_path}\n"
+        f"  Profile:    {report.tailored_profile_path}"
+    )
+
+    if report.score.matched:
+        console.print(
+            f"\n  [green]matched[/] ({len(report.score.matched)}): "
+            f"{', '.join(report.score.matched[:15])}"
+        )
+    if report.score.missing:
+        console.print(
+            f"  [yellow]missing[/] ({len(report.score.missing)}): "
+            f"{', '.join(report.score.missing[:15])}"
+        )
+
+    if open_pdf:
+        import subprocess
+
+        subprocess.Popen(["open", str(report.pdf_path)])
+
+
+@app.command()
 def show(
     path: Path = typer.Argument(
         Path("data/profile.example.json"),

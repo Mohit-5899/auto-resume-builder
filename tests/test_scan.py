@@ -97,8 +97,21 @@ class TestPrivacyConfig:
 
 
 @pytest.fixture()
-def tiny_repo(tmp_path: Path) -> Path:
-    """Create a real git repo with one commit by a known author."""
+def tiny_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Create a hermetic git repo with one commit by a known author.
+
+    Strips GIT_AUTHOR_EMAIL / GIT_COMMITTER_EMAIL etc. from the env so a stray
+    `.env` (e.g. via `import litellm` -> python-dotenv auto-load) cannot hijack
+    the commit author.
+    """
+    for var in (
+        "GIT_AUTHOR_EMAIL",
+        "GIT_AUTHOR_NAME",
+        "GIT_COMMITTER_EMAIL",
+        "GIT_COMMITTER_NAME",
+    ):
+        monkeypatch.delenv(var, raising=False)
+
     repo = tmp_path / "tiny"
     repo.mkdir()
 

@@ -1,0 +1,24 @@
+Senior AI Engineer — Generative AI & Agents
+
+We're hiring a Senior AI Engineer to lead our generative AI platform.
+
+What you'll do:
+- Build production LLM-based agent systems with LangChain and LangGraph
+- Design RAG architectures backed by vector databases (Qdrant, Pinecone)
+- Optimize prompts using prompt caching with Anthropic Claude and OpenAI GPT-4
+- Fine-tune diffusion models with LoRA and Stable Diffusion for custom image generation
+- Ship real-time multimodal pipelines: text, image, video, TTS, and ASR
+- Operate FastAPI backends on AWS with Docker and Kubernetes
+
+Requirements:
+- 4+ years Python experience with strong PostgreSQL skills
+- Hands-on with OpenAI GPT-4, Claude, Gemini, or LLaMA-3 in production
+- Deep familiarity with RAG, hybrid search (BM25 + vector + SPLADE), and re-ranking
+- Experience with Mem0, FAISS, or similar memory/retrieval systems
+- Comfortable owning end-to-end systems: research → fine-tuning → inference → product
+
+Bonus:
+- Open-source contributions (HuggingFace, GitHub stars)
+- Multimodal generation experience (Stable Diffusion, ComfyUI, kohya_ss)
+- Workflow automation tools (n8n, Zapier)
+- Experience leading a small team or founding-engineer experience
