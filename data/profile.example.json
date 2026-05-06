@@ -6,7 +6,7 @@
     "email": "mohitmandawat16@gmail.com",
     "phone": "+91-8005775075",
     "url": "https://github.com/Mohit-5899",
-    "summary": "AI Engineer specializing in LLM agents, RAG architectures, and multimodal GenAI pipelines. Building career-autopilot, a local-first agentic resume system with anti-hallucination bullet generation and JD-tailored LaTeX PDF output.",
+    "summary": "AI Engineer specializing in LLM agents, RAG architectures, and multimodal GenAI pipelines. Currently shipping career-autopilot, a local-first agentic resume system with anti-hallucination bullet generation, Telegram confirmation, and JD-tailored LaTeX PDF output.",
     "location": {
       "city": "Remote",
       "countryCode": "IN"
@@ -36,9 +36,9 @@
       "location": "Remote",
       "startDate": "2025-06",
       "highlights": [
-        "Built LLM-driven multi-agent systems using GPT-4, Claude, and LangChain for community interaction workflows.",
-        "Integrated FAISS and Qdrant vector stores with Mem0 memory layer to improve agent retrieval quality.",
-        "Implemented tool-calling and planning mechanisms improving agent response coherence across multi-turn sessions."
+        "Built LLM-driven multi-agent workflows using GPT-4 and Claude with LangChain orchestration.",
+        "Integrated FAISS and Qdrant vector stores with Mem0 memory layer, improving agent retrieval quality.",
+        "Deployed FastAPI services on AWS EC2 supporting real-time community interaction agent workflows."
       ],
       "x_autopilot": {
         "privacy": "public",
@@ -67,8 +67,8 @@
             "evidence_ids": [],
             "source": "manual",
             "tags": [
-              "agents",
-              "tool-calling"
+              "fastapi",
+              "aws"
             ]
           }
         ]
@@ -184,27 +184,28 @@
       ]
     },
     {
-      "name": "Generative AI",
-      "keywords": [
-        "Stable Diffusion",
-        "ComfyUI",
-        "LoRA",
-        "Diffusion Models",
-        "TTS",
-        "ASR",
-        "Multimodal AI"
-      ]
-    },
-    {
       "name": "Agents & Tooling",
       "keywords": [
         "LiteLLM",
         "OpenRouter",
         "Mem0",
-        "Hugging Face",
-        "FastAPI",
         "SmolAgents",
+        "FastAPI",
+        "Telegram",
+        "launchd",
         "n8n"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "keywords": [
+        "Stable Diffusion",
+        "ComfyUI",
+        "LoRA",
+        "TTS",
+        "ASR",
+        "Whisper",
+        "Multimodal AI"
       ]
     },
     {
@@ -215,8 +216,9 @@
         "SQL",
         "AWS EC2",
         "Git",
-        "Vercel",
-        "launchd"
+        "Pydantic",
+        "Jinja2",
+        "LaTeX"
       ]
     },
     {
@@ -224,10 +226,9 @@
       "keywords": [
         "SPLADE",
         "Hybrid Search",
-        "Pydantic",
-        "Jinja2",
-        "LaTeX",
-        "JSON Resume"
+        "JSON Resume",
+        "Next.js",
+        "Vercel"
       ]
     }
   ],
@@ -299,18 +300,21 @@
       }
     },
     {
-      "name": "ContextShop (Agentic RAG)",
-      "description": "Retail Q&A agent using hybrid SPLADE search over Qdrant with LangChain orchestration for accurate product recommendations.",
+      "name": "MindFrame (Video Analysis Platform)",
+      "description": "Video analysis platform extracting timestamped transcripts and key visual frames from YouTube videos using Groq Whisper and SSIM-based frame detection.",
       "highlights": [
-        "Built hybrid RAG pipeline using LangChain and Qdrant SPLADE search, improving query accuracy by 35%."
+        "Built transcript extraction pipeline using Groq Whisper API with SSIM-based intelligent key-frame selection.",
+        "Engineered MCP tool interface exposing video analysis capabilities to AI-powered downstream workflows."
       ],
       "keywords": [
-        "LangChain",
-        "Qdrant",
-        "SPLADE",
-        "RAG",
-        "Retail"
+        "Python",
+        "Whisper",
+        "Groq",
+        "SSIM",
+        "MCP",
+        "YouTube"
       ],
+      "url": "https://github.com/Mohit-5899/mindframe",
       "roles": [],
       "x_autopilot": {
         "privacy": "public",

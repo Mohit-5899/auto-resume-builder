@@ -574,6 +574,16 @@ def rewrite(
         "--max-iter",
         help="How many times to ask the LLM to retry if the page is too long.",
     ),
+    deep: bool = typer.Option(
+        False,
+        "--deep",
+        help="Pull every repo on your GitHub account (with READMEs) for the rewrite — slower (~2-3 min) but uses your complete codebase as evidence.",
+    ),
+    top_n: int = typer.Option(
+        30,
+        "--top-n",
+        help="With --deep, how many top-ranked repos to feed the LLM.",
+    ),
 ) -> None:
     """Holistic LLM rewrite: profile + skills + work bullets + projects, capped at one page."""
     import subprocess
@@ -592,13 +602,29 @@ def rewrite(
     load_dotenv()
 
     console.print("[bold]→ aggregating activity corpus…[/]")
-    corpus = gather_activity_corpus()
+    if deep:
+        from career_autopilot.rewrite.aggregator import gather_full_corpus
+        import os as _os
+
+        login = _os.environ.get("GITHUB_USER", "Mohit-5899")
+        console.print(f"  [dim]pulling all repos for @{login} (top {top_n} by recency × signal)…[/]")
+        corpus = gather_full_corpus(
+            github_login=login, deep_github=True, top_n_repos=top_n
+        )
+    else:
+        corpus = gather_activity_corpus()
     console.print(f"  [dim]{summarize_corpus(corpus)}[/]")
 
     before = load_profile(profile_path)
 
-    console.print("[bold]→ asking the LLM to rewrite (this can take ~30-60s)…[/]")
-    result = rewrite_profile(profile_path, max_iterations=max_iter)
+    eta = "~2-3 min" if deep else "~30-60s"
+    console.print(f"[bold]→ asking the LLM to rewrite (this can take {eta})…[/]")
+    result = rewrite_profile(
+        profile_path,
+        max_iterations=max_iter,
+        deep_github=deep,
+        top_n_repos=top_n,
+    )
     console.print(
         f"  [green]✓ rewritten[/] in {result.iterations} iteration(s)   "
         f"[bold]{result.page_count}[/] page · {result.word_count} words"

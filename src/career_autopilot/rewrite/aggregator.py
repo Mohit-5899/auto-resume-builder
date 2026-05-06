@@ -73,6 +73,30 @@ def gather_activity_corpus(coding_root: Path | None = None) -> dict:
     }
 
 
+def gather_full_corpus(
+    coding_root: Path | None = None,
+    *,
+    github_login: str | None = None,
+    deep_github: bool = False,
+    top_n_repos: int = 30,
+) -> dict:
+    """Activity corpus + (optionally) full GitHub corpus across all repos."""
+    base = gather_activity_corpus(coding_root=coding_root)
+    if not deep_github or not github_login:
+        return base
+
+    # Lazy import — keeps the deep loader optional.
+    from career_autopilot.rewrite.github_corpus import gather_github_corpus
+
+    try:
+        gh_data = gather_github_corpus(github_login, top_n=top_n_repos)
+        base["github"] = gh_data
+    except Exception as e:
+        base["github_error"] = str(e)
+
+    return base
+
+
 def _read_readme(repo_path: Path) -> str | None:
     for name in ("README.md", "readme.md", "README.MD", "README.rst", "README.txt"):
         p = repo_path / name
@@ -102,7 +126,17 @@ def summarize_corpus(corpus: dict) -> str:
         sum(p.get("commit_count", 0) for p in snap.get("projects", []))
         for snap in corpus.get("weekly_snapshots", [])
     )
-    return f"{weeks} weeks of snapshots · {repos} opted-in repos · {total_commits} commits seen"
+    parts = [
+        f"{weeks} weeks of snapshots",
+        f"{repos} opted-in repos",
+        f"{total_commits} commits seen",
+    ]
+    gh = corpus.get("github")
+    if gh:
+        parts.append(
+            f"{gh.get('ranked_count', 0)} GitHub repos ({gh.get('total_repos', 0)} total)"
+        )
+    return " · ".join(parts)
 
 
 def serialize_for_prompt(corpus: dict) -> str:

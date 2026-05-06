@@ -20,6 +20,7 @@ from career_autopilot.llm.prompts import ACTION_VERBS
 from career_autopilot.render import compile_tex, render_resume
 from career_autopilot.rewrite.aggregator import (
     gather_activity_corpus,
+    gather_full_corpus,
     serialize_for_prompt,
     summarize_corpus,
 )
@@ -110,11 +111,18 @@ def rewrite_profile(
     coding_root: Path | None = None,
     model: str | None = None,
     max_iterations: int = 3,
+    deep_github: bool = False,
+    github_login: str | None = None,
+    top_n_repos: int = 30,
 ) -> RewriteResult:
     """Run the holistic rewrite pipeline.
 
     Iterates up to `max_iterations` times asking the LLM to trim if the rendered
     PDF exceeds one page or the word budget.
+
+    With `deep_github=True`, additionally pulls the user's full GitHub repo
+    corpus (top N by recency × stars × description) and includes their
+    READMEs in the rewrite prompt.
     """
     chosen = model or os.environ.get(
         "LITELLM_TAILOR_MODEL", "openrouter/anthropic/claude-sonnet-4.6"
@@ -123,7 +131,16 @@ def rewrite_profile(
     profile = load_profile(profile_path)
     source_dict = profile.model_dump(mode="json", by_alias=True, exclude_none=True)
 
-    corpus = gather_activity_corpus(coding_root=coding_root)
+    if deep_github:
+        login = github_login or os.environ.get("GITHUB_USER") or "Mohit-5899"
+        corpus = gather_full_corpus(
+            coding_root=coding_root,
+            github_login=login,
+            deep_github=True,
+            top_n_repos=top_n_repos,
+        )
+    else:
+        corpus = gather_activity_corpus(coding_root=coding_root)
 
     user_prompt = (
         f"CURRENT MASTER PROFILE:\n\n"
