@@ -12,9 +12,21 @@
       "countryCode": "IN"
     },
     "profiles": [
-      { "network": "LinkedIn",    "username": "mohit-mandawat", "url": "https://www.linkedin.com/in/mohit-mandawat/" },
-      { "network": "GitHub",      "username": "Mohit-5899",     "url": "https://github.com/Mohit-5899" },
-      { "network": "HuggingFace", "username": "Mohit5899",      "url": "https://huggingface.co/Mohit5899" }
+      {
+        "network": "LinkedIn",
+        "username": "mohit-mandawat",
+        "url": "https://www.linkedin.com/in/mohit-mandawat/"
+      },
+      {
+        "network": "GitHub",
+        "username": "Mohit-5899",
+        "url": "https://github.com/Mohit-5899"
+      },
+      {
+        "network": "HuggingFace",
+        "username": "Mohit5899",
+        "url": "https://huggingface.co/Mohit5899"
+      }
     ]
   },
   "work": [
@@ -31,10 +43,34 @@
       "x_autopilot": {
         "privacy": "public",
         "source": "manual",
+        "evidence_ids": [],
         "highlights_meta": [
-          { "source": "manual", "tags": ["llm", "agents", "langchain"] },
-          { "source": "manual", "tags": ["analytics", "social-media"] },
-          { "source": "manual", "tags": ["rag", "memory", "vector-search"] }
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "llm",
+              "agents",
+              "langchain"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "analytics",
+              "social-media"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "rag",
+              "memory",
+              "vector-search"
+            ]
+          }
         ]
       }
     },
@@ -53,11 +89,45 @@
       "x_autopilot": {
         "privacy": "public",
         "source": "manual",
+        "evidence_ids": [],
         "highlights_meta": [
-          { "source": "manual", "metric": "+20% revenue", "tags": ["diffusion", "comfyui"] },
-          { "source": "manual", "tags": ["fine-tuning", "lora"] },
-          { "source": "manual", "metric": "+35% accuracy", "tags": ["rag", "splade", "retail"] },
-          { "source": "manual", "metric": "+30% conversion", "tags": ["multimodal", "tts", "asr"] }
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "diffusion",
+              "comfyui"
+            ],
+            "metric": "+20% revenue"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "fine-tuning",
+              "lora"
+            ]
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "rag",
+              "splade",
+              "retail"
+            ],
+            "metric": "+35% accuracy"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "multimodal",
+              "tts",
+              "asr"
+            ],
+            "metric": "+30% conversion"
+          }
         ]
       }
     },
@@ -74,9 +144,25 @@
       "x_autopilot": {
         "privacy": "resume-only",
         "source": "manual",
+        "evidence_ids": [],
         "highlights_meta": [
-          { "source": "manual", "metric": "+20% efficiency", "tags": ["data-quality"] },
-          { "source": "manual", "tags": ["python", "sql", "etl"] }
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "data-quality"
+            ],
+            "metric": "+20% efficiency"
+          },
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "python",
+              "sql",
+              "etl"
+            ]
+          }
         ]
       }
     }
@@ -88,49 +174,180 @@
       "studyType": "B.Tech",
       "startDate": "2017",
       "endDate": "2021",
-      "score": "7.53/10"
+      "score": "7.53/10",
+      "courses": []
     }
   ],
   "skills": [
-    { "name": "LLM Ecosystem",      "keywords": ["OpenAI GPT-4", "Claude", "Gemini-2", "LLaMA-3", "LangChain", "RAG", "FAISS", "Qdrant"] },
-    { "name": "Generative AI",      "keywords": ["LLMs", "Diffusion Models", "Image & Video Generation", "TTS", "ASR", "Multimodal AI"] },
-    { "name": "Architectures",      "keywords": ["Transformer", "Variational Autoencoders (VAE)"] },
-    { "name": "Frameworks & Tools", "keywords": ["Stable Diffusion", "ComfyUI", "kohya_ss", "Hugging Face", "FastAPI", "n8n", "Mem0"] },
-    { "name": "Languages & Infra",  "keywords": ["Python", "PostgreSQL", "SQL", "AWS EC2", "Git"] }
+    {
+      "name": "LLM Ecosystem",
+      "keywords": [
+        "OpenAI GPT-4",
+        "Claude",
+        "Gemini-2",
+        "LLaMA-3",
+        "LangChain",
+        "RAG",
+        "FAISS",
+        "Qdrant"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "keywords": [
+        "LLMs",
+        "Diffusion Models",
+        "Image & Video Generation",
+        "TTS",
+        "ASR",
+        "Multimodal AI"
+      ]
+    },
+    {
+      "name": "Architectures",
+      "keywords": [
+        "Transformer",
+        "Variational Autoencoders (VAE)"
+      ]
+    },
+    {
+      "name": "Frameworks & Tools",
+      "keywords": [
+        "Stable Diffusion",
+        "ComfyUI",
+        "kohya_ss",
+        "Hugging Face",
+        "FastAPI",
+        "n8n",
+        "Mem0"
+      ]
+    },
+    {
+      "name": "Languages & Infra",
+      "keywords": [
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "AWS EC2",
+        "Git"
+      ]
+    }
   ],
   "projects": [
     {
       "name": "career-autopilot (LLM Resume Agent)",
       "description": "Local-first career autopilot that watches local + GitHub coding activity, drafts weekly resume bullets via LLM, confirms via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.",
-      "keywords": ["Python", "Pydantic", "Jinja2", "LiteLLM", "OpenRouter", "Claude", "DeepSeek", "Telegram", "launchd", "JSON Resume", "RAG"],
+      "highlights": [
+        "Built a CLI refresh command integrating Telegram and PDF generation for auto-resume-builder.",
+        "Developed an LLM-powered bullet generator using LiteLLM and OpenRouter with two-pass verification."
+      ],
+      "keywords": [
+        "Python",
+        "Pydantic",
+        "Jinja2",
+        "LiteLLM",
+        "OpenRouter",
+        "Claude",
+        "DeepSeek",
+        "Telegram",
+        "launchd",
+        "JSON Resume",
+        "RAG",
+        "CLI",
+        "PDF"
+      ],
       "url": "https://github.com/Mohit-5899/auto-resume-builder",
+      "roles": [],
       "x_autopilot": {
         "privacy": "public",
         "source": "manual",
+        "evidence_ids": [],
         "highlights_meta": [
-          { "source": "manual", "tags": ["llm", "agents", "automation"], "metric": "74% ATS match" }
-        ]
+          {
+            "evidence_ids": [],
+            "source": "manual",
+            "tags": [
+              "llm",
+              "agents",
+              "automation"
+            ],
+            "metric": "74% ATS match"
+          },
+          {
+            "evidence_ids": [
+              {
+                "id": "4a3bc38",
+                "kind": "commit",
+                "sha": "4a3bc38",
+                "captured_at": "2026-05-06T16:42:02.748602Z"
+              }
+            ],
+            "source": "llm_generated",
+            "confidence": 0.9,
+            "last_verified_at": "2026-05-06T16:42:02.748634Z",
+            "tags": [
+              "CLI",
+              "Telegram",
+              "PDF"
+            ]
+          },
+          {
+            "evidence_ids": [
+              {
+                "id": "b6435ba",
+                "kind": "commit",
+                "sha": "b6435ba",
+                "captured_at": "2026-05-06T16:42:02.748668Z"
+              }
+            ],
+            "source": "llm_generated",
+            "confidence": 0.9,
+            "last_verified_at": "2026-05-06T16:42:02.748671Z",
+            "tags": [
+              "LLM",
+              "LiteLLM",
+              "OpenRouter"
+            ]
+          }
+        ],
+        "last_verified_at": "2026-05-06T16:42:02.748686Z"
       }
     },
     {
       "name": "ContextShop (Agentic RAG)",
       "description": "Built a retail Q&A agent using RAG architecture with LangChain, Qdrant (hybrid SPLADE search), and context engineering strategies for accurate product recommendations.",
-      "keywords": ["LangChain", "Qdrant", "SPLADE", "RAG", "Retail"],
+      "highlights": [],
+      "keywords": [
+        "LangChain",
+        "Qdrant",
+        "SPLADE",
+        "RAG",
+        "Retail"
+      ],
+      "roles": [],
       "x_autopilot": {
         "privacy": "public",
-        "source": "manual"
+        "source": "manual",
+        "evidence_ids": [],
+        "highlights_meta": []
       }
     }
-  ],
-  "certificates": [
-    { "name": "AI Agents Certification (SmolAgents Framework)", "issuer": "Hugging Face" },
-    { "name": "100x Engineer — Generative AI Cohort", "issuer": "100x Engineer" }
   ],
   "awards": [
     {
       "title": "Captain, NIT Jamshedpur Basketball Team — Winners, Independence Cup 2019",
-      "awarder": "XLRI",
-      "date": "2019"
+      "date": "2019",
+      "awarder": "XLRI"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "AI Agents Certification (SmolAgents Framework)",
+      "issuer": "Hugging Face"
+    },
+    {
+      "name": "100x Engineer — Generative AI Cohort",
+      "issuer": "100x Engineer"
     }
   ],
   "meta": {
@@ -140,7 +357,10 @@
       "profile_id": "mohit-mandawat",
       "schema_version": "0.1",
       "github_user": "Mohit-5899",
-      "git_author_emails": ["mohitmandawat16@gmail.com", "aiguru20052024@gmail.com"]
+      "git_author_emails": [
+        "mohitmandawat16@gmail.com",
+        "aiguru20052024@gmail.com"
+      ]
     }
   }
 }

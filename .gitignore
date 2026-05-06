@@ -46,6 +46,7 @@ outputs/
 *.pdf
 !mohitresume03.pdf
 !templates/*.pdf
+!portfolio/public/resume-sample.pdf
 
 # Profile data — kept in private repo, never push to a public clone
 # (this repo will be private on GitHub, but stay paranoid)

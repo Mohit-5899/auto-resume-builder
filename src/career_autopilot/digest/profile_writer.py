@@ -41,6 +41,29 @@ def append_bullets_to_profile(
 
     by_name = {p.name: p for p in profile.projects}
 
+    def _match_existing(b: CandidateBullet) -> Project | None:
+        """Find an existing project entry that matches this bullet's project.
+
+        Matches in order of confidence:
+          1. Exact name match (after stripping owner/ prefix)
+          2. URL substring match against project.url
+          3. Slug-in-name match (e.g. bullet 'auto-resume-builder' matches
+             existing project named 'career-autopilot (auto-resume-builder)')
+        """
+        slug = (
+            b.project_name.split("/", 1)[-1] if "/" in b.project_name else b.project_name
+        ).lower()
+
+        for proj in profile.projects:
+            if proj.name == slug:
+                return proj
+            url = str(proj.url) if proj.url else ""
+            if url and slug in url.lower():
+                return proj
+            if slug in proj.name.lower():
+                return proj
+        return None
+
     for b in bullets:
         # Use last segment of canonical URL as the project name (e.g.,
         # github.com/mohit-5899/foo → "foo"). Strip any leading owner.
@@ -70,7 +93,7 @@ def append_bullets_to_profile(
             metric=b.metric,
         )
 
-        existing = by_name.get(proj_name)
+        existing = _match_existing(b) or by_name.get(proj_name)
         if existing is not None:
             existing.highlights.append(b.text)
             existing.x_autopilot.highlights_meta.append(meta)
