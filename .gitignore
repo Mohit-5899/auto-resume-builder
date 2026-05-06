@@ -53,3 +53,4 @@ data/profile.json
 
 # Telegram bot session
 state.pickle
+.vercel
