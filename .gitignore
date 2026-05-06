@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+venv/
+
+# uv
+.uv-cache/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Project secrets — NEVER commit
+.env
+.env.local
+*.pem
+*.key
+
+# Local LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+build/
+
+# Local PDFs (generated outputs go to outputs/)
+outputs/
+*.pdf
+!mohitresume03.pdf
+!templates/*.pdf
+
+# Profile data — kept in private repo, never push to a public clone
+# (this repo will be private on GitHub, but stay paranoid)
+data/profile.json
+
+# Telegram bot session
+state.pickle

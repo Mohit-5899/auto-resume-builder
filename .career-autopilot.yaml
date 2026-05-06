@@ -1,0 +1,6 @@
+# Per-repo config consumed by career-autopilot.
+# Default policy is opt-OUT — repos without this file are silently excluded.
+include: true
+visibility: public
+tags: [career-autopilot, llm, agents, python]
+notes: "The career-autopilot project itself."

@@ -1,0 +1,125 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Mohit Mandawat
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.4in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}
+  {\vspace{-4pt}\scshape\raggedright\large}
+  {}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Commands
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-6pt}
+}
+\newcommand{\resumeListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------
+\begin{document}
+
+%----------HEADER----------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Mohit Mandawat} & Email: \href{mailto:mohitmandawat16@gmail.com}{mohitmandawat16@gmail.com} \\
+  \href{https://www.linkedin.com/in/mohit-mandawat/}{LinkedIn} $|$
+  \href{https://github.com/Mohit-5899}{GitHub} $|$
+  \href{https://huggingface.co/Mohit5899}{HuggingFace}
+  & Mobile: +91-8005775075
+\end{tabular*}
+
+%----------SUMMARY----------
+\section{Profile}
+AI Engineer with experience building and deploying Generative AI systems across text, image, video, and voice. Strong in LLM-based agents, RAG architectures, and multimodal pipelines, with hands-on work in OpenAI GPT models, Claude, Gemini, LLaMA-3, LangChain, FAISS, fine-tuning, LoRA training, and production automation.
+
+%----------EDUCATION----------
+\section{Education}
+\resumeListStart
+  \resumeSubheading
+    {National Institute of Technology (NIT), Jamshedpur}{India}
+    {B.Tech in Civil Engineering (GPA: 7.53/10)}{2017 -- 2021}
+\resumeListEnd
+
+%----------EXPERIENCE----------
+\section{Experience}
+
+\resumeListStart
+  \resumeSubheading
+    {Grovio AI}{Remote}
+    {AI Engineer}{Jun 2025 -- Present}
+    \resumeListStart
+      \resumeItem{Built LLM-driven multi-agent systems using OpenAI GPT-4, Claude, and LangChain-based orchestration for community interaction workflows.}
+      \resumeItem{Developed real-time analytics dashboards integrating Twitter, Telegram, and Discord data for engagement tracking.}
+      \resumeItem{Improved agent response quality using planning, memory (Mem0), and tool-calling mechanisms with FAISS and Qdrant for retrieval.}
+    \resumeListEnd
+
+  \resumeSubheading
+    {Quanta AI Labs}{Remote}
+    {Founding Member \& AI Developer}{Oct 2024 -- Jun 2025}
+    \resumeListStart
+      \resumeItem{Created 50+ Generative AI workflows using Stable Diffusion and ComfyUI, increasing client revenue by 20\%.}
+      \resumeItem{Fine-tuned diffusion models and trained LoRA adapters using kohya\_ss for customized image generation.}
+      \resumeItem{Built RAG-powered retail Q\&A agent (ContextShop) using LangChain, Qdrant, and hybrid SPLADE search, improving query accuracy by 35\%.}
+      \resumeItem{Developed multimodal pipelines involving image, video, TTS, and ASR models; built LLM-powered outreach systems improving lead conversion by 30\%.}
+    \resumeListEnd
+
+  \resumeSubheading
+    {Kantar}{India}
+    {Senior Analyst}{2022 -- 2024}
+    \resumeListStart
+      \resumeItem{Led data quality initiatives and cross-team analytics workflows, improving operational efficiency by 20\%.}
+      \resumeItem{Built automated data pipelines using Python and SQL for large-scale consumer research datasets.}
+    \resumeListEnd
+\resumeListEnd
+
+%----------PROJECTS----------
+\section{Selected Project}
+\resumeListStart
+  \resumeItem{\textbf{ContextShop (Agentic RAG):} Built a retail Q\&A agent using RAG architecture with LangChain, Qdrant (hybrid SPLADE search), and context engineering strategies for accurate product recommendations.}
+\resumeListEnd
+
+%----------SKILLS----------
+\section{Technical Skills}
+\resumeListStart
+  \resumeItem{\textbf{LLM Ecosystem:} OpenAI GPT-4, Claude, Gemini-2, LLaMA-3, LangChain, RAG, FAISS, Qdrant}
+  \resumeItem{\textbf{Generative AI:} LLMs, Diffusion Models, Image \& Video Generation, TTS, ASR, Multimodal AI}
+  \resumeItem{\textbf{Architectures:} Transformer, Variational Autoencoders (VAE)}
+  \resumeItem{\textbf{Frameworks \& Tools:} Stable Diffusion, ComfyUI, kohya\_ss, Hugging Face, FastAPI, n8n, Mem0}
+  \resumeItem{\textbf{Languages \& Infra:} Python, PostgreSQL, SQL, AWS EC2, Git}
+\resumeListEnd
+
+%----------ACHIEVEMENTS----------
+\section{Certifications \& Achievements}
+\resumeListStart
+  \resumeItem{AI Agents Certification – Hugging Face (SmolAgents Framework).}
+  \resumeItem{100x Engineer – Generative AI Cohort.}
+  \resumeItem{Captain, NIT Jamshedpur Basketball Team; Winners – Independence Cup 2019 (XLRI).}
+\resumeListEnd
+
+\end{document}
