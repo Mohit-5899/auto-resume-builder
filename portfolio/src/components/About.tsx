@@ -6,7 +6,7 @@ export function About() {
   return (
     <section className="border-t border-[color:var(--color-rule)] bg-[color:var(--color-paper-3)]">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-24">
-        <SectionLabel roman="VII." title="Built by" />
+        <SectionLabel roman="VIII." title="Built by" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12">
           <div className="lg:col-span-7">

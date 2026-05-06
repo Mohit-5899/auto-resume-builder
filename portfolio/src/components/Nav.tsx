@@ -31,8 +31,13 @@ export function Nav() {
             </a>
           </li>
           <li>
+            <a href="#install" className="hover:text-[color:var(--color-ink)] transition-colors">
+              VI. Install
+            </a>
+          </li>
+          <li>
             <a href="#pricing" className="hover:text-[color:var(--color-ink)] transition-colors">
-              VI. Pricing
+              VII. Pricing
             </a>
           </li>
         </ul>

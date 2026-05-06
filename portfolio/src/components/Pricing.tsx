@@ -9,7 +9,7 @@ export function Pricing() {
       className="border-t border-[color:var(--color-rule)]"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-24">
-        <SectionLabel roman="VI." title="The ledger" />
+        <SectionLabel roman="VII." title="The ledger" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-14 items-end">
           <div className="lg:col-span-7">

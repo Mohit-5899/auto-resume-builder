@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-[color:var(--color-rule)]">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-32 text-center">
         <p className="font-mono text-[11px] tracking-[0.22em] text-[color:var(--color-accent)] mb-8">
-          VIII. ONE LAST THING
+          IX. ONE LAST THING
         </p>
         <h2 className="font-display text-[12vw] md:text-[8vw] lg:text-[140px] leading-[0.92] text-[color:var(--color-ink)]">
           Stop polishing<br />

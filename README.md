@@ -1,8 +1,17 @@
 # career-autopilot
 
-> Your career, on autopilot.
+> **Your career, on autopilot.** Watches your code → drafts weekly resume bullets → tap to confirm on Telegram → tailored PDFs per job description.
 
-A local-first agent that watches your code, drafts weekly resume bullets via LLM with anti-hallucination guardrails, asks you to confirm via Telegram, and produces JD-tailored LaTeX PDFs with ATS scoring.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org)
+[![Powered by Claude](https://img.shields.io/badge/LLM-Claude%20Sonnet%204.6-orange.svg)](https://openrouter.ai)
+[![Tests: 96 passing](https://img.shields.io/badge/tests-96%20passing-brightgreen.svg)](#)
+
+**A local-first agent that watches the code you ship, drafts honest resume bullets the same week, lets you confirm them on your phone, and turns any job description into a tailored PDF — without inventing a single metric.**
+
+> 🌐 **Live demo:** [career-autopilot landing page](https://portfolio-five-rosy-81.vercel.app)
+> 📄 **Sample PDF:** [`portfolio/public/resume-sample.pdf`](portfolio/public/resume-sample.pdf)
+> 🛠 **Built by:** [Mohit Mandawat](https://github.com/Mohit-5899) · MIT
 
 ```text
 Sun 09:00  ─►  Scan local + GitHub activity
@@ -46,40 +55,95 @@ This tool watches the work you actually do, drafts honest resume bullets the sam
 
 ---
 
-## Quick start
+## ⚡ 5-minute Quick Start
+
+> macOS only for v1 (uses `launchd`). Linux / Windows support is on the roadmap.
+
+### 1. Install prerequisites
 
 ```bash
-# 1. System tools (one-time)
-brew install tectonic tokei wakatime-cli
+# System tools — one-time, ~2 min
+brew install tectonic tokei wakatime-cli gh uv
+```
 
-# 2. Install Python deps
+### 2. Clone and install
+
+```bash
+git clone https://github.com/Mohit-5899/auto-resume-builder.git
+cd auto-resume-builder
 uv sync --extra dev
+```
 
-# 3. Configure secrets
-cp .env.example .env  &&  $EDITOR .env
-# Required: OPENROUTER_API_KEY
-# For digests:  TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
-# Optional:     WAKATIME_API_KEY
+### 3. Get an OpenRouter API key (~30 sec, free credits to start)
 
-# 4. Verify
-uv run career-autopilot doctor
-uv run pytest                      # 95 tests, all should pass
+1. Visit [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys)
+2. Sign in with GitHub
+3. Create a key → copy it (`sk-or-v1-...`)
 
-# 5. Per-repo opt-in (privacy by default)
-echo 'include: true
-visibility: public
-tags: [llm, infra]' > ~/Coding/<your-repo>/.career-autopilot.yaml
+### 4. Configure secrets
 
-# 6. Try it
-uv run career-autopilot scan                  # scan previous full week
-uv run career-autopilot generate-bullets      # LLM drafts
-uv run career-autopilot digest --dry-run      # preview Telegram payload
-uv run career-autopilot build                 # render master resume PDF
-uv run career-autopilot tailor jd.txt         # JD-tailored variant + ATS score
+```bash
+cp .env.example .env
+# Open .env in your editor and paste your OpenRouter key:
+#   OPENROUTER_API_KEY=sk-or-v1-yourkey...
+```
 
-# 7. Schedule the Sunday digest
-uv run career-autopilot install-cron          # macOS launchd, fires Sun 09:00
-uv run career-autopilot run-now               # fire immediately for a smoke test
+### 5. Verify everything
+
+```bash
+uv run career-autopilot doctor      # should show all green
+uv run pytest                        # 96 tests, all should pass
+uv run career-autopilot version
+```
+
+### 6. (Optional) Set up the Telegram digest
+
+Want Sunday-morning checklists on your phone? Five minutes:
+
+```bash
+# 1. On Telegram, message @BotFather, send /newbot, follow prompts.
+# 2. Paste the token into .env as TELEGRAM_BOT_TOKEN=...
+# 3. Message your new bot once (any message — required by Telegram)
+# 4. Auto-detect your chat_id:
+uv run python scripts/setup_telegram.py
+# 5. Schedule the Sunday cron:
+uv run career-autopilot install-cron
+```
+
+### 7. Try the JD tailoring (the killer feature)
+
+```bash
+# Save any job description to a file
+echo "Senior AI Engineer — Python, FastAPI, RAG, Claude" > jd.txt
+
+# Tailor your resume against it
+uv run career-autopilot tailor jd.txt --open
+# → Outputs PDF + ATS keyword match report (~40s)
+```
+
+---
+
+## 🎯 Common workflows
+
+**Update your master resume from your code activity:**
+```bash
+uv run career-autopilot rewrite --deep    # uses ALL your GitHub repos
+```
+
+**Quick rebuild PDF after editing profile.json by hand:**
+```bash
+uv run career-autopilot build && open outputs/resume.pdf
+```
+
+**Roll back the last rewrite:**
+```bash
+cp data/profile.example.prev.json data/profile.example.json
+uv run career-autopilot build
+```
+
+**Run the full Sunday flow on demand (instead of waiting for Sunday):**
+```bash
+uv run career-autopilot refresh
 ```
 
 ---
@@ -230,9 +294,56 @@ No subscriptions, no telemetry, no funnel.
 
 ---
 
+## 🤝 Contributing
+
+This is a personal project that became open-source. PRs welcome for:
+
+- **Linux / Windows support** (replace `launchd` with `systemd` / Task Scheduler)
+- **WakaTime sub-project granularity** (correlate pulses with git branches)
+- **Cover letter generation** (extend `tailor.py` with a cover-letter prompt)
+- **DOCX export** (Pandoc bridge for `.docx` output)
+- **MCP server** (expose `get_full_resume` / `get_tailored_resume(jd)` to AI agents — see [`docs/03_plan.md`](docs/03_plan.md) §7)
+- **Bug fixes & docs improvements** — always welcome
+
+```bash
+# Fork the repo, then:
+git clone https://github.com/<you>/auto-resume-builder.git
+cd auto-resume-builder
+uv sync --extra dev
+uv run pytest        # baseline: 96 passing
+# Make your changes, add tests, ensure pytest stays green.
+# Open a PR with a clear description.
+```
+
+Run `uv run ruff check src/ tests/` and `uv run mypy src/` before committing.
+
+---
+
+## ❓ FAQ
+
+**Is my profile data sent to a server?**
+No. Everything runs locally. The only outbound calls are to (a) OpenRouter for LLM inference (you can self-host with Ollama if you want zero outbound), (b) Telegram (only when you opt in), (c) GitHub GraphQL for activity (only your own contributions, scoped to your token). No telemetry.
+
+**What if I don't want to put my profile.json in the repo?**
+Add `data/profile.json` to your local `.gitignore` and use that instead of `profile.example.json`. The `--profile` flag lets you point any command at a custom path.
+
+**Why MIT and not GPL/AGPL?**
+The whole point of this tool is to be a foundation that engineers can fork, self-host, and modify without legal friction. Use it however you want.
+
+**Will this work for non-engineers (designers, PMs, etc.)?**
+Not yet. v1 assumes git-based work. v2 could ingest Notion, Figma, Linear via additional scanners — that's a fork-friendly extension if anyone wants to build it.
+
+---
+
 ## License
 
-MIT © Mohit Mandawat. See [LICENSE](./LICENSE) (todo).
+MIT © Mohit Mandawat. See [LICENSE](./LICENSE) (todo — adding soon).
+
+---
+
+<p align="center">
+  <em>Built with restraint, for engineers tired of polishing their resume.</em>
+</p>
 
 ---
 
