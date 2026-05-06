@@ -45,14 +45,14 @@ export function HowItWorks() {
           className="ascii-flow mt-14 hidden md:block overflow-x-auto"
           dangerouslySetInnerHTML={{
             __html: `        ┌──────────────┐         ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
-        │   I. SCAN    │ ───────▶│  II. DRAFT   │ ───────▶│ III. CONFIRM │ ───────▶│  IV. TAILOR  │
+        │   I. SCAN    │ ───────>│  II. DRAFT   │ ───────>│ III. CONFIRM │ ───────>│  IV. TAILOR  │
         │              │         │              │         │              │         │              │
         │  git log     │         │  LLM bullet  │         │  Telegram    │         │  Sonnet 4.6  │
         │  GH GraphQL  │         │  + verify    │         │  inline kb   │         │  cached prof │
-        │  WakaTime    │         │  + gates     │         │  30m timeout │         │  → .tex → PDF│
+        │  WakaTime    │         │  + gates     │         │  30m timeout │         │  > .tex .pdf │
         └──────────────┘         └──────────────┘         └──────────────┘         └──────────────┘
-              ▲                                                  │                       │
-              │                                                  ▼                       ▼
+              ^                                                  │                       │
+              │                                                  v                       v
          <span class="accent">Sun 09:00</span>                                   <span class="accent">profile.json</span>          <span class="accent">resume.pdf</span>`,
           }}
         />
