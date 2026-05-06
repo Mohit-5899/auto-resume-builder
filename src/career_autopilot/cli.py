@@ -196,6 +196,97 @@ def scan(
             )
 
 
+@app.command(name="generate-bullets")
+def generate_bullets(
+    week: str | None = typer.Option(
+        None, "--week", "-w", help="ISO date inside target week (YYYY-MM-DD)."
+    ),
+    snapshot_path: Path | None = typer.Option(
+        None,
+        "--snapshot",
+        "-s",
+        help="Path to a specific snapshot JSON. Defaults to ~/.career-autopilot/scans/<iso-week>.json",
+    ),
+    verify: bool = typer.Option(
+        True, "--verify/--no-verify", help="Run anti-hallucination second-pass."
+    ),
+    model: str | None = typer.Option(None, "--model", help="LiteLLM model override."),
+) -> None:
+    """Run the LLM over a weekly snapshot to draft candidate resume bullets."""
+    from datetime import date
+
+    from dotenv import load_dotenv
+
+    from career_autopilot.llm import (
+        generate_proposals,
+        save_proposals,
+        verify_proposals,
+    )
+    from career_autopilot.scan import (
+        default_week,
+        iso_week_key,
+        load_snapshot,
+        snapshot_path as compute_snapshot_path,
+        week_bounds,
+    )
+
+    load_dotenv()  # picks up .env in project root
+
+    if snapshot_path:
+        path = snapshot_path
+    else:
+        if week:
+            ws, _ = week_bounds(date.fromisoformat(week))
+        else:
+            ws, _ = default_week()
+        path = compute_snapshot_path(ws)
+
+    if not path.exists():
+        console.print(f"[red]✗[/] No snapshot at {path}. Run `scan` first.")
+        raise typer.Exit(1)
+
+    snapshot = load_snapshot(path)
+    console.print(
+        f"[bold]Generating bullets[/] for {snapshot.iso_week} "
+        f"([dim]{len(snapshot.projects)} projects[/])"
+    )
+
+    proposals = generate_proposals(snapshot, snapshot_path=path, model=model)
+
+    if verify and proposals.bullets:
+        console.print(f"[dim]verifying {len(proposals.bullets)} bullets…[/]")
+        proj_lookup = {p.canonical_url: p for p in snapshot.projects}
+        verified = verify_proposals(proposals.bullets, proj_lookup, model=model)
+        proposals = proposals.model_copy(update={"bullets": verified})
+
+    out_path = save_proposals(proposals)
+
+    n = len(proposals.bullets)
+    n_passed = sum(1 for b in proposals.bullets if b.fact_check_passed is not False)
+
+    console.print(
+        f"[green]✓ proposals[/] → {out_path}\n"
+        f"  [bold]{n}[/] candidate bullets   "
+        f"[green]{n_passed}[/] passed verify   "
+        f"[yellow]{n - n_passed}[/] flagged   "
+        f"skipped: [yellow]{len(proposals.skipped_projects)}[/]"
+    )
+
+    if proposals.bullets:
+        console.print("\n[bold]Drafts:[/]")
+        for b in proposals.bullets:
+            mark = (
+                "[green]✓[/]"
+                if b.fact_check_passed is True
+                else "[red]✗[/]"
+                if b.fact_check_passed is False
+                else "[dim]?[/]"
+            )
+            console.print(f"  {mark} [cyan]{b.project_name}[/]: {b.text}")
+            if b.fact_check_reason and b.fact_check_passed is False:
+                console.print(f"      [dim]reason: {b.fact_check_reason}[/]")
+
+
 @app.command()
 def show(
     path: Path = typer.Argument(
