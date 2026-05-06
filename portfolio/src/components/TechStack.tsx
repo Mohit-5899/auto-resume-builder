@@ -2,9 +2,9 @@ import { SectionLabel } from "./Problem";
 
 const STACK = [
   { name: "Python 3.13", role: "core language" },
-  { name: "Pydantic v2", role: "schemas + validation" },
+  { name: "Pydantic v2", role: "schema + validation" },
   { name: "Jinja2", role: "LaTeX templating" },
-  { name: "Tectonic", role: "single-binary LaTeX engine" },
+  { name: "Tectonic", role: "single-binary LaTeX" },
   { name: "JSON Resume", role: "open data spec" },
   { name: "LiteLLM", role: "provider router" },
   { name: "OpenRouter", role: "Claude · DeepSeek · GPT" },
@@ -19,43 +19,41 @@ const STACK = [
   { name: "pytest + hypothesis", role: "95 tests" },
 ];
 
-// duplicate for seamless marquee loop
 const TRACK = [...STACK, ...STACK];
 
 export function TechStack() {
   return (
     <section className="border-t border-[color:var(--color-rule)] overflow-hidden">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 pt-24 pb-12">
-        <SectionLabel roman="VI." title="Engine room" />
+        <SectionLabel roman="V." title="Engine room" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 mb-12">
-          <h2 className="lg:col-span-5 font-display text-[48px] lg:text-[64px] leading-[0.95] text-[color:var(--color-bone)]">
+          <h2 className="lg:col-span-5 font-display text-[48px] lg:text-[64px] leading-[0.95] text-[color:var(--color-ink)]">
             Boring tech.<br />
-            <em className="text-[color:var(--color-citron)]">Battle-tested.</em>
+            <em className="text-[color:var(--color-accent)]">Battle-tested.</em>
           </h2>
-          <p className="lg:col-span-6 lg:col-start-7 font-serif text-[18px] leading-[1.5] text-[color:var(--color-bone-mute)]">
-            No bespoke vector store. No framework-of-the-week. Every layer is a
-            single dependency a senior engineer can audit in an afternoon —
+          <p className="lg:col-span-6 lg:col-start-7 font-serif text-[18px] leading-[1.5] text-[color:var(--color-ink-mute)]">
+            No bespoke vector store. No framework-of-the-week. Every layer is
+            a single dependency a senior engineer can audit in an afternoon —
             then bend, fork, or replace without reading a 200-page docs site.
           </p>
         </div>
       </div>
 
-      <div className="relative border-y border-[color:var(--color-rule)]">
-        {/* edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[color:var(--color-ink)] to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[color:var(--color-ink)] to-transparent z-10" />
+      <div className="relative border-y border-[color:var(--color-rule)] bg-[color:var(--color-paper-2)]">
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[color:var(--color-paper-2)] to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[color:var(--color-paper-2)] to-transparent z-10" />
 
         <div className="marquee-track flex gap-3 py-7 whitespace-nowrap">
           {TRACK.map((t, i) => (
             <span
               key={i}
-              className="inline-flex items-center gap-3 border border-[color:var(--color-rule)] px-5 py-2.5 bg-[color:var(--color-ink-2)]"
+              className="inline-flex items-center gap-3 border border-[color:var(--color-rule-strong)] px-5 py-2.5 bg-[color:var(--color-paper)]"
             >
-              <span className="font-mono text-[13px] text-[color:var(--color-bone)]">
+              <span className="font-mono text-[13px] text-[color:var(--color-ink)]">
                 {t.name}
               </span>
-              <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[color:var(--color-bone-mute)]">
+              <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[color:var(--color-ink-mute)]">
                 {t.role}
               </span>
             </span>

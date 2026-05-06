@@ -4,34 +4,38 @@ const STEPS = [
   {
     n: "01",
     name: "Scan",
+    when: "Sun 09:00",
     detail: "git log + GitHub GraphQL + WakaTime",
     body:
-      "Sunday at 09:00, launchd fires a discovery sweep across your local repos and your GitHub contributions for the prior ISO week. Privacy is opt-in: only repos that ship a .career-autopilot.yaml are read.",
-    code: "$ scan --week 2026-W18\n→ 6 projects · 41 commits · 2 PRs",
+      "A launchd agent fires every Sunday morning, walks your local repos and your GitHub contributions for the prior ISO week, and writes an immutable snapshot.",
+    code: "$ scan --week 2026-W18\n6 projects · 41 commits · 2 PRs",
   },
   {
     n: "02",
     name: "Draft",
-    detail: "Claude / DeepSeek via OpenRouter",
+    when: "≈ 8 seconds",
+    detail: "DeepSeek via OpenRouter",
     body:
-      "A cheap LLM reads commit subjects + READMEs and proposes bullets. Each one is regex-gated for an action verb, a tech token, an evidence ID, and a 12–25 word length — or it doesn't survive.",
-    code: '"Built a hybrid SPLADE retrieval upgrade,\n improving recall by 35% [a1b2c3d]."',
+      "A cheap LLM reads commit subjects and READMEs and proposes resume bullets. Each one is regex-gated for an action verb, a tech token, an evidence ID, and length — or it is dropped before it is ever shown.",
+    code: '"Built hybrid SPLADE retrieval,\n raising recall 35%."  [a1b2c3d]',
   },
   {
     n: "03",
     name: "Confirm",
-    detail: "Telegram inline keyboard",
+    when: "Telegram",
+    detail: "InlineKeyboard, 30-min timeout",
     body:
-      "Every Sunday morning a checklist lands in your Telegram. You tap which bullets to keep. The system never writes to your resume without an explicit human gesture — and a 30-minute timeout if you sleep in.",
-    code: "[ ☑ ] auto-resume-builder\n[ ☐ ] notebooklm-py\n[ 💾 Save ] [ ⏭ Skip ]",
+      "The week's drafts land on your phone as a checklist. Tap the bullets you want; tap Save. The system never writes to your resume without an explicit human gesture.",
+    code: "[ x ] auto-resume-builder\n[   ] notebooklm-py",
   },
   {
     n: "04",
     name: "Tailor",
+    when: "On demand",
     detail: "Claude Sonnet 4.6, prompt-cached",
     body:
-      "Paste a JD into a file. The smart model re-orders, re-words, and selects from your master profile.json — never invents — and emits a tailored .tex → tectonic → PDF in roughly 40 seconds with an ATS keyword report.",
-    code: "$ tailor jd.txt\n✓ 74% (17/23 kw) · 40.4s",
+      "Drop a job description into a file. The smart model re-orders, re-words, and selects from your master profile — and never invents — emitting a tailored PDF in roughly forty seconds with a printed ATS keyword report.",
+    code: "$ tailor jd.txt\n74% match (17/23 keywords) · 40.4s",
   },
 ];
 
@@ -41,41 +45,45 @@ export function HowItWorks() {
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-24">
         <SectionLabel roman="II." title="How it works" />
 
-        <div
-          className="ascii-flow mt-14 hidden md:block overflow-x-auto"
-          dangerouslySetInnerHTML={{
-            __html: `        ┌──────────────┐         ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
-        │   I. SCAN    │ ───────>│  II. DRAFT   │ ───────>│ III. CONFIRM │ ───────>│  IV. TAILOR  │
-        │              │         │              │         │              │         │              │
-        │  git log     │         │  LLM bullet  │         │  Telegram    │         │  Sonnet 4.6  │
-        │  GH GraphQL  │         │  + verify    │         │  inline kb   │         │  cached prof │
-        │  WakaTime    │         │  + gates     │         │  30m timeout │         │  > .tex .pdf │
-        └──────────────┘         └──────────────┘         └──────────────┘         └──────────────┘
-              ^                                                  │                       │
-              │                                                  v                       v
-         <span class="accent">Sun 09:00</span>                                   <span class="accent">profile.json</span>          <span class="accent">resume.pdf</span>`,
-          }}
-        />
+        {/* compact pipeline overview */}
+        <div className="mt-14 flow-grid">
+          {STEPS.map((s) => (
+            <div key={s.n} className="flow-cell">
+              <div className="flex items-baseline justify-between mb-2">
+                <span className="font-mono text-[11px] tracking-[0.18em] text-[color:var(--color-ink-mute)]">
+                  {s.n}
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.1em] text-[color:var(--color-accent)]">
+                  {s.when}
+                </span>
+              </div>
+              <h3 className="font-display text-[36px] text-[color:var(--color-ink)] leading-none">
+                {s.name}.
+              </h3>
+              <p className="font-mono text-[10px] tracking-[0.12em] text-[color:var(--color-ink-mute)] mt-3 uppercase">
+                {s.detail}
+              </p>
+            </div>
+          ))}
+        </div>
 
-        <ol className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-px bg-[color:var(--color-rule)] border border-[color:var(--color-rule)]">
+        {/* detailed step cards */}
+        <ol className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-px bg-[color:var(--color-rule)] border border-[color:var(--color-rule)]">
           {STEPS.map((step) => (
-            <li
-              key={step.n}
-              className="bg-[color:var(--color-ink)] p-8 lg:p-10 group"
-            >
+            <li key={step.n} className="bg-[color:var(--color-paper-2)] p-8 lg:p-10">
               <div className="flex items-baseline justify-between mb-5">
-                <span className="font-display italic text-[44px] text-[color:var(--color-citron)] leading-none">
+                <span className="font-display italic text-[44px] text-[color:var(--color-accent)] leading-none">
                   {step.n}
                 </span>
                 <span className="label">{step.detail}</span>
               </div>
-              <h3 className="font-display text-[40px] leading-[1] mb-5 text-[color:var(--color-bone)]">
+              <h3 className="font-display text-[40px] leading-[1] mb-5 text-[color:var(--color-ink)]">
                 {step.name}.
               </h3>
-              <p className="font-serif text-[18px] leading-[1.45] text-[color:var(--color-bone-mute)] mb-6 max-w-[520px]">
+              <p className="font-serif text-[18px] leading-[1.5] text-[color:var(--color-ink-mute)] mb-6 max-w-[520px]">
                 {step.body}
               </p>
-              <pre className="font-mono text-[12px] leading-[1.6] text-[color:var(--color-bone)] bg-[color:var(--color-ink-2)] p-4 border-l-2 border-[color:var(--color-citron)] whitespace-pre-wrap">
+              <pre className="font-mono text-[12px] leading-[1.6] text-[color:var(--color-ink)] bg-[color:var(--color-paper-3)] p-4 border-l-2 border-[color:var(--color-accent)] whitespace-pre-wrap">
                 {step.code}
               </pre>
             </li>

@@ -19,14 +19,11 @@ export function Button({
   children,
   className,
 }: ButtonProps) {
-  const base =
-    "btn-sheen inline-flex items-center gap-2 px-5 py-3 font-mono text-[13px] uppercase tracking-[0.18em] border transition-colors duration-200";
-
   const styles: Record<Variant, string> = {
     primary:
-      "bg-[var(--color-citron)] text-[var(--color-ink)] border-[var(--color-citron)] hover:bg-[var(--color-citron-deep)] hover:border-[var(--color-citron-deep)]",
+      "btn-base bg-[color:var(--color-accent)] text-[color:var(--color-paper)] border-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-deep)] hover:border-[color:var(--color-accent-deep)]",
     ghost:
-      "bg-transparent text-[var(--color-bone)] border-[var(--color-rule)] hover:border-[var(--color-citron)] hover:text-[var(--color-citron)]",
+      "btn-base bg-transparent text-[color:var(--color-ink)] border-[color:var(--color-rule-strong)] hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]",
   };
 
   const props = external
@@ -34,11 +31,7 @@ export function Button({
     : {};
 
   return (
-    <Link
-      href={href}
-      {...props}
-      className={cx(base, styles[variant], className)}
-    >
+    <Link href={href} {...props} className={cx(styles[variant], className)}>
       {children}
     </Link>
   );

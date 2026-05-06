@@ -19,11 +19,11 @@ export function StatusWidget() {
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 hidden md:flex items-center gap-3 bg-[color:var(--color-ink-2)] border border-[color:var(--color-rule)] px-4 py-2 backdrop-blur-md">
+    <div className="fixed bottom-5 right-5 z-40 hidden md:flex items-center gap-3 bg-[color:var(--color-paper-2)] border border-[color:var(--color-rule-strong)] px-4 py-2 backdrop-blur-md shadow-[0_8px_24px_-8px_rgba(40,30,15,0.15)]">
       <span className="pulse-dot relative">
-        <span className="block w-1.5 h-1.5 rounded-full bg-[color:var(--color-citron)]" />
+        <span className="block w-1.5 h-1.5 rounded-full bg-[color:var(--color-accent)]" />
       </span>
-      <span className="font-mono text-[11px] tracking-[0.12em] text-[color:var(--color-bone-mute)]">
+      <span className="font-mono text-[11px] tracking-[0.12em] text-[color:var(--color-ink-mute)]">
         AGENT IDLE · {time || "--:--:-- UTC"}
       </span>
     </div>
