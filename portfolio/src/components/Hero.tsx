@@ -46,7 +46,7 @@ export function Hero() {
       <div className="reveal reveal-4 mt-24 grid grid-cols-2 md:grid-cols-4 gap-px bg-[color:var(--color-rule)] border border-[color:var(--color-rule)]">
         <Stat label="Lines drafted" value="0 invented" />
         <Stat label="ATS match" value="74%" emphasis />
-        <Stat label="Cost / month" value="≈ $1.00" />
+        <Stat label="Cost / month" value="$1" />
         <Stat label="Tests" value="95 ✓" />
       </div>
     </section>

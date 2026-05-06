@@ -41,8 +41,10 @@ export function HowItWorks() {
       <div className="mx-auto max-w-[1280px] px-6 lg:px-12 py-24">
         <SectionLabel roman="II." title="How it works" />
 
-        <div className="ascii-flow mt-14 hidden md:block overflow-x-auto">
-{`        ┌──────────────┐         ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
+        <div
+          className="ascii-flow mt-14 hidden md:block overflow-x-auto"
+          dangerouslySetInnerHTML={{
+            __html: `        ┌──────────────┐         ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
         │   I. SCAN    │ ───────▶│  II. DRAFT   │ ───────▶│ III. CONFIRM │ ───────▶│  IV. TAILOR  │
         │              │         │              │         │              │         │              │
         │  git log     │         │  LLM bullet  │         │  Telegram    │         │  Sonnet 4.6  │
@@ -51,8 +53,9 @@ export function HowItWorks() {
         └──────────────┘         └──────────────┘         └──────────────┘         └──────────────┘
               ▲                                                  │                       │
               │                                                  ▼                       ▼
-         <span class="accent">Sun 09:00</span>                                   <span class="accent">profile.json</span>          <span class="accent">resume.pdf</span>`}
-        </div>
+         <span class="accent">Sun 09:00</span>                                   <span class="accent">profile.json</span>          <span class="accent">resume.pdf</span>`,
+          }}
+        />
 
         <ol className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-px bg-[color:var(--color-rule)] border border-[color:var(--color-rule)]">
           {STEPS.map((step) => (
