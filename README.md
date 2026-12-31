@@ -9,7 +9,6 @@
 
 **A local-first agent that watches the code you ship, drafts honest resume bullets the same week, lets you confirm them on your phone, and turns any job description into a tailored PDF — without inventing a single metric.**
 
-> 🌐 **Live demo:** [career-autopilot landing page](https://portfolio-five-rosy-81.vercel.app)
 > 📄 **Sample PDF:** [`portfolio/public/resume-sample.pdf`](portfolio/public/resume-sample.pdf)
 > 🛠 **Built by:** [Mohit Mandawat](https://github.com/Mohit-5899) · MIT
 
